@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# logs & temp
+*.log
+*.pid
+
+# env / secrets
+.env
+.env.*
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# netlify state
+.netlify/
+# GitHub Pages workflow (deploy via Netlify instead)
+.github/
+
+# zips
+jack-portfolio.zip
+*.zip
