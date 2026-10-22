@@ -1,6 +1,14 @@
+# Decap CMS конфигурация — backend: GitHub (OAuth App), без Netlify Identity/Git Gateway.
+# Перед деплоем замените CLIENT_ID и CLIENT_SECRET на ваши из GitHub OAuth App
+# (https://github.com/settings/applications/new).
 backend:
-  name: git-gateway
-  branch: main
+  name: github
+  repo: greg711002/jack-portfolio   # владелец/репозиторий
+  branch: main                      # ветка для коммитов
+  base_url: https://api.github.com  # стандартный GitHub API
+  auth_scope: repo                  # права на запись в репозиторий
+  client_id: "Ov23lirjXgrrqmGUDuLs"
+  client_secret: "REDACTED"
   commit_messages:
     create: 'Create {{collection}} {{slug}}'
     update: 'Update {{collection}} {{slug}}'
