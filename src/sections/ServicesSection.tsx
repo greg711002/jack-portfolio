@@ -1,32 +1,5 @@
 import FadeIn from '../components/FadeIn'
-
-const services = [
-  {
-    num: '01',
-    title: '3D Modeling',
-    desc: 'Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.',
-  },
-  {
-    num: '02',
-    title: 'Rendering',
-    desc: 'High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life.',
-  },
-  {
-    num: '03',
-    title: 'Motion Design',
-    desc: 'Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences.',
-  },
-  {
-    num: '04',
-    title: 'Branding',
-    desc: 'Crafting cohesive visual identities \u2014 from logos to full brand systems \u2014 that communicate a clear and memorable presence.',
-  },
-  {
-    num: '05',
-    title: 'Web Design',
-    desc: 'Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.',
-  },
-]
+import { services } from '../data'
 
 export default function ServicesSection() {
   return (
@@ -46,7 +19,7 @@ export default function ServicesSection() {
 
       <div className="mx-auto max-w-5xl">
         {services.map((service, i) => (
-          <FadeIn key={service.num} delay={i * 0.1} y={30}>
+          <FadeIn key={service.number} delay={i * 0.1} y={30}>
             <div
               className="flex flex-col items-start gap-4 border-b py-8 sm:flex-row sm:items-center sm:gap-8 sm:py-10 md:gap-12 md:py-12"
               style={{ borderColor: 'rgba(12, 12, 12, 0.15)' }}
@@ -55,7 +28,7 @@ export default function ServicesSection() {
                 className="font-black leading-none text-[#0C0C0C]"
                 style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
               >
-                {service.num}
+                {service.number}
               </span>
               <div className="flex flex-col gap-2 sm:gap-3">
                 <h3

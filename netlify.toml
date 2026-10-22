@@ -2,6 +2,13 @@
   command = "npm run build"
   publish = "dist"
 
+# Админка Decap CMS: не заворачивать в SPA-редирект
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

@@ -1,0 +1,64 @@
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: 'Create {{collection}} {{slug}}'
+    update: 'Update {{collection}} {{slug}}'
+    delete: 'Delete {{collection}} {{slug}}'
+    uploadMedia: 'Upload {{path}}'
+
+media_folder: "static/img"
+public_folder: "/img"
+
+collections:
+  - name: "projects"
+    label: "Projects"
+    folder: "content/projects"
+    create: true
+    format: "json"
+    extension: "json"
+    identifier_field: title
+    editor:
+      preview: false
+    fields:
+      - { label: "Number", name: "number", widget: "string", hint: "e.g. 01" }
+      - { label: "Category", name: "category", widget: "string" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Image 1 (left top)", name: "col1_1", widget: "string" }
+      - { label: "Image 2 (left bottom)", name: "col1_2", widget: "string" }
+      - { label: "Image 3 (right tall)", name: "col2", widget: "string" }
+
+  - name: "services"
+    label: "Services"
+    folder: "content/services"
+    create: true
+    format: "json"
+    extension: "json"
+    identifier_field: title
+    editor:
+      preview: false
+    fields:
+      - { label: "Number", name: "number", widget: "string", hint: "e.g. 01" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "desc", widget: "text" }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "About"
+        name: "about"
+        file: "content/settings/about.json"
+        format: "json"
+        editor:
+          preview: false
+        fields:
+          - { label: "About text", name: "text", widget: "text" }
+      - label: "Hero"
+        name: "hero"
+        file: "content/settings/hero.json"
+        format: "json"
+        editor:
+          preview: false
+        fields:
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "text" }

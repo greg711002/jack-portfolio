@@ -1,9 +1,7 @@
 import FadeIn from '../components/FadeIn'
 import ContactButton from '../components/ContactButton'
 import AnimatedText from '../components/AnimatedText'
-
-const aboutText =
-  "With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!"
+import { aboutText } from '../data'
 
 export default function AboutSection() {
   return (

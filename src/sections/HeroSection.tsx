@@ -1,6 +1,7 @@
 import FadeIn from '../components/FadeIn'
 import Magnet from '../components/Magnet'
 import ContactButton from '../components/ContactButton'
+import { heroHeadline, heroTagline } from '../data'
 
 const navLinks = ['About', 'Price', 'Projects', 'Contact']
 
@@ -29,7 +30,7 @@ export default function HeroSection() {
       {/* Hero Heading */}
       <FadeIn delay={0.15} y={40} className="mt-6 w-full overflow-hidden sm:mt-4 md:-mt-5">
         <h1 className="hero-heading w-full whitespace-nowrap text-[14vw] font-black uppercase leading-none tracking-tight sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw]">
-          Hi, i&apos;m jack
+          {heroHeadline}
         </h1>
       </FadeIn>
 
@@ -60,7 +61,7 @@ export default function HeroSection() {
             className="max-w-[160px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[220px] md:max-w-[260px]"
             style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
           >
-            a 3d creator driven by crafting striking and unforgettable projects
+            {heroTagline}
           </p>
         </FadeIn>
 

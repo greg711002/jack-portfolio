@@ -43,6 +43,25 @@ jack-portfolio/
 └── README.md
 ```
 
+## Admin Panel (Decap CMS)
+
+Edit the portfolio content without touching code — at `https://<site>.netlify.app/admin`.
+
+### Content model
+
+- **Projects** — `content/projects/*.json` (number, category, title, 3 images)
+- **Services** — `content/services/*.json` (number, title, description)
+- **Site Settings** — `content/settings/about.json`, `content/settings/hero.json`
+
+### First-time setup (one-time, in Netlify panel)
+
+1. Open your site in the [Netlify dashboard](https://app.netlify.com) → **Site settings**.
+2. **Identity** → Enable Netlify Identity. Add yourself as a user (or enable registration/one-click with email).
+3. Under Identity → **Services** → check **Git Gateway** is enabled (Netlify sets it up automatically).
+4. Open `/admin` and click "Login with Netlify Identity".
+
+Changes made in the CMS are committed straight to the GitHub repo (`main`), which triggers a new Netlify deploy. No rebuild needed locally.
+
 ## Local Development
 
 ```bash
