@@ -6,6 +6,7 @@ backend:
   repo: greg711002/jack-portfolio   # владелец/репозиторий
   branch: main                      # ветка для коммитов
   auth_scope: repo                  # права на запись в репозиторий
+  base_url: "https://jaak.netlify.app" # наш OAuth-провайдер: Netlify Functions /auth + /callback.html
   client_id: "Ov23lirjXgrrqmGUDuLs"
   commit_messages:
     create: 'Create {{collection}} {{slug}}'

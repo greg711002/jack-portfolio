@@ -9,6 +9,17 @@
   status = 200
   force = true
 
+# OAuth-провайдер Decap: перенаправляем на Netlify Functions (важно! до /* redirect)
+[[redirects]]
+  from = "/auth"
+  to = "/.netlify/functions/auth"
+  status = 200
+
+[[redirects]]
+  from = "/callback.html"
+  to = "/.netlify/functions/callback"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
