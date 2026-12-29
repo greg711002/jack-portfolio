@@ -20,8 +20,6 @@ Thumbs.db
 
 # netlify state
 .netlify/
-# GitHub Pages workflow (deploy via Netlify instead)
-.github/
 
 # zips
 jack-portfolio.zip

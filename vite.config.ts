@@ -1,11 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Change base to your repo name if deploying to GitHub Pages sub-path,
-// e.g. base: '/jack-3d-portfolio/'
+// Project page on GitHub Pages: https://greg711002.github.io/jack-portfolio/
 export default defineConfig({
   plugins: [react()],
-  base: '/',
+  base: '/jack-portfolio/',
   build: {
     outDir: 'dist',
     sourcemap: true,
