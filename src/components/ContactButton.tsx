@@ -5,7 +5,9 @@ interface ContactButtonProps {
 export default function ContactButton({ className = '' }: ContactButtonProps) {
   return (
     <a
-      href="#contact"
+      href="https://vk.ru/dolgstop_1"
+      target="_blank"
+      rel="noopener noreferrer"
       className={`rounded-full px-8 py-3 text-xs font-medium uppercase tracking-widest text-white sm:px-10 sm:py-3.5 sm:text-sm md:px-12 md:py-4 md:text-base ${className}`}
       style={{
         background:
