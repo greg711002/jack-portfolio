@@ -9,11 +9,29 @@ const ORIGINS = (process.env.ORIGINS || 'jaak.netlify.app').split(',');
 const REDIRECT_URI =
   process.env.REDIRECT_URL || 'https://jaak.netlify.app/callback.html';
 
+function parseCookies(header) {
+  const out = {};
+  if (!header) return out;
+  for (const part of header.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx < 0) continue;
+    out[part.slice(0, idx).trim()] = part.slice(idx + 1).trim();
+  }
+  return out;
+}
+
 export default async (req) => {
   const url = new URL(req.url);
   const code = url.searchParams.get('code');
   if (!code) {
     return new Response('Missing code', { status: 400 });
+  }
+
+  // CSRF-проверка: state из query должен совпасть с cookie, выданной в /auth.
+  const state = url.searchParams.get('state');
+  const cookies = parseCookies(req.headers.get('cookie') || '');
+  if (!state || !cookies.oauth_state || state !== cookies.oauth_state) {
+    return new Response('Invalid state', { status: 403 });
   }
 
   const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
